@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bingo Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 15px;
+      max-width: 350px;
+      margin: auto;
+    }
+
+    .cell {
+      background: white;
+      color: black;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cell:hover {
+      transform: scale(1.05);
+    }
+
+    .marked {
+      background: #00c853;
+      color: white;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      max-width: 350px;
+      margin: auto;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .btn {
+      margin: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff9800;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎮 Bingo Game</h1>
+
+<div class="header">
+  <div>B</div><div>I</div><div>N</div><div>G</div><div>O</div>
+</div>
+
+<div class="card" id="card"></div>
+
+<button class="btn" onclick="newGame()">🔄 New Card</button>
+
+<script>
+function generateCard() {
+  let numbers = [];
+  while (numbers.length < 25) {
+    let n = Math.floor(Math.random() * 75) + 1;
+    if (!numbers.includes(n)) numbers.push(n);
+  }
+  return numbers;
+}
+
+function renderCard() {
+  const container = document.getElementById("card");
+  container.innerHTML = "";
+  const numbers = generateCard();
+
+  numbers.forEach(num => {
+    let div = document.createElement("div");
+    div.className = "cell";
+    div.innerText = num;
+
+    div.onclick = () => {
+      div.classList.toggle("marked");
+    };
+
+    container.appendChild(div);
+  });
+}
+
+function newGame() {
+  renderCard();
+}
+
+renderCard();
+</script>
+
+</body>
+</html>
